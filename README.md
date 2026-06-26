@@ -333,6 +333,30 @@ By adding selected `.mdc` files to `.cursor/rules/`, you can use these rules dir
 4. Copy the chosen `.mdc` file into `.cursor/rules/`.
 5. Customize the rule as needed for your specific project requirements.
 
+### Bulk Install Across Projects
+
+To install rules into one or more projects without copying files by hand, clone
+this repository and run the bundled installer. It copies the selected rules into
+each target project's `.cursor/rules/` directory.
+
+```bash
+# Install every rule into a single project
+node scripts/install-rules.mjs --target /path/to/your-project
+
+# Install into several Cursor projects at once
+node scripts/install-rules.mjs --target /path/to/app-a --target /path/to/app-b
+
+# Install only specific rules (with or without the .mdc extension)
+node scripts/install-rules.mjs --rule typescript --rule clean-code --target /path/to/your-project
+
+# Preview the changes first, then overwrite existing rules when you are ready
+node scripts/install-rules.mjs --target /path/to/your-project --dry-run
+node scripts/install-rules.mjs --target /path/to/your-project --force
+```
+
+Existing rules are left untouched unless you pass `--force`. Run
+`node scripts/install-rules.mjs --help` for the full list of options.
+
 ## Contributing
 
 Contributions are welcome! If you have a great Cursor rule to share:
