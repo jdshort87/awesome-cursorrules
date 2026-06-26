@@ -15,6 +15,7 @@
     "check:prompt-safety": "node scripts/check-repo-security.mjs",
     "links:absolute": "node scripts/convert-readme-links.mjs --to absolute",
     "links:relative": "node scripts/convert-readme-links.mjs --to relative",
+    "install:rules": "node scripts/install-rules.mjs",
     "cleanup:legacy": "node scripts/cleanup-legacy-artifacts.mjs"
   }
 }
